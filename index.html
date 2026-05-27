@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unser Hochzeitsessen - Menüauswahl</title>
+    <style>
+        /* --- BASICS & FARBEN --- */
+        :root {
+            --bg-color: #fdfbf7;
+            --primary-color: #8fbc8f; /* Sanftes Eukalyptus-Grün */
+            --text-color: #4a4a4a;
+            --accent-color: #d4af37; /* Elegantes Gold */
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            display: block; /* Erzwingt die Anzeige */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            color: var(--text-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            height: 1px;
+            width: 100px;
+            background: var(--accent-color);
+            margin: 0 auto;
+        }
+
+        /* --- FORMULAR --- */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label.form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- MENÜ SEKTIONEN --- */
+        .menu-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        /* GERÄTE OPTIONEN (Karten-Layout mit klassischer Tabellen-Struktur für alte Browser) */
+        .grid-options {
+            display: block;
+        }
+
+        @media (min-width: 600px) {
+            .grid-options {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: separate;
+                border-spacing: 20px 0;
+            }
+            .option-wrapper {
+                display: table-cell;
+                vertical-align: top;
+            }
+        }
+
+        .option-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .option-card {
+            display: block;
+            background: #ffffff;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* Positionierung des Radio-Buttons */
+        .radio-container {
+            float: right;
+            margin-left: 10px;
+        }
+
+        .option-card input[type="radio"] {
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .option-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .allergies-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        /* --- BUTTON --- */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .btn-submit:hover {
+            background-color: #7da87d;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Unser Hochzeitsmenü</h1>
+            <p class="subtitle">Bitte wähle deine gewünschten Gerichte für den großen Tag</p>
+            <div class="divider"></div>
+        </header>
+
+        <form action="#" method="POST">
+            
+            <div class="form-group">
+                <label class="form-label" for="gast-name">Dein vollständiger Name</label>
+                <input type="text" id="gast-name" name="gast_name" placeholder="z.B. Max Mustermann" required>
+            </div>
+
+            <div class="menu-section">
+                <h2 class="section-title">Die Vorspeise</h2>
+                <div class="grid-options">
+                    
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="vorspeise" value="vorspeise_1" required>
+                            </div>
+                            <div class="option-title">Vorspeise Option A</div>
+                            <div class="option-desc">Hier steht später eine kurze, leckere Beschreibung der ersten Vorspeisen-Option.</div>
+                        </label>
+                    </div>
+
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="vorspeise" value="vorspeise_2">
+                            </div>
+                            <div class="option-title">Vorspeise Option B</div>
+                            <div class="option-desc">Hier steht später eine kurze, leckere Beschreibung der zweiten Vorspeisen-Option.</div>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h2 class="section-title">Der Hauptgang</h2>
+                <div class="grid-options">
+                    
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="hauptspeise" value="haupt_fleisch" required>
+                            </div>
+                            <div class="option-title">Hauptgang Fleisch</div>
+                            <div class="option-desc">Zartes Rinderfilet oder ähnliches mit passenden Beilagen und feiner Sauce.</div>
+                        </label>
+                    </div>
+
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="hauptspeise" value="haupt_fisch">
+                            </div>
+                            <div class="option-title">Hauptgang Fisch</div>
+                            <div class="option-desc">Frisch zubereitetes Fischfilet an saisonalem Gemüse und feiner Beilage.</div>
+                        </label>
+                    </div>
+
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="hauptspeise" value="haupt_veggi">
+                            </div>
+                            <div class="option-title">Hauptgang Vegetarisch/Vegan</div>
+                            <div class="option-desc">Kreatives und gehobenes vegetarisches oder veganes Gericht.</div>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h2 class="section-title">Das Dessert</h2>
+                <div class="grid-options">
+                    
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="dessert" value="dessert_1" required>
+                            </div>
+                            <div class="option-title">Dessert Option A</div>
+                            <div class="option-desc">Süße Versuchung mit Schokolade oder Beeren.</div>
+                        </label>
+                    </div>
+
+                    <div class="option-wrapper">
+                        <label class="option-card clearfix">
+                            <div class="radio-container">
+                                <input type="radio" name="dessert" value="dessert_2">
+                            </div>
+                            <div class="option-title">Dessert Option B</div>
+                            <div class="option-desc">Etwas Erfrischendes oder ein fruchtiges Sorbet.</div>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h2 class="section-title">Allergien & Unverträglichkeiten</h2>
+                <div class="form-group">
+                    <label class="form-label" for="allergien">Hast du Unverträglichkeiten oder besondere Wünsche?</label>
+                    <textarea id="allergien" name="allergien" class="allergies-input" placeholder="z.B. Laktoseintoleranz, nussfrei, schwanger..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Auswahl abschicken</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
